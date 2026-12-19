@@ -6,19 +6,24 @@ import {
 
 import styles from "./AcountComponent.module.css";
 import LogoutButton from "../Components/Logout/Logout";
+import { useSelector } from "react-redux";
 
 export default function AcountComponent() {
+    const user = useSelector((state) => state.auth.user);
+    const userName = user?.userName || "مستخدم";
+    const userPhone = user?.userPhoneNumber || "-";
+
     return (
         <div className={styles.accountPage}>
 
             {/* Header */}
             <div className={styles.accountHeader}>
                 <h6 className={styles.pageTitle}>
-                    My Account
+                    حسابي
                 </h6>
 
                 <h6 className={styles.pageSubtitle}>
-                    Manage your profile and account information
+                    إدارة بيانات ملفك الشخصي وحسابك
                 </h6>
             </div>
 
@@ -33,11 +38,11 @@ export default function AcountComponent() {
                     </div>
 
                     <h6 className={styles.userName}>
-                        Mohamed Taha
+                        {userName}
                     </h6>
 
-                    <h6 className={styles.userEmail}>
-                        mohamed@example.com
+                    <h6 className={styles.userEmail} dir="ltr">
+                        {userPhone}
                     </h6>
 
 
@@ -45,7 +50,7 @@ export default function AcountComponent() {
 
                         <button className={`${styles.menuItem} ${styles.active}`}>
                             <Person />
-                            Profile
+                            الملف الشخصي
                         </button>
 
                         {/* <button className={styles.menuItem}>
@@ -75,11 +80,11 @@ export default function AcountComponent() {
 
                             <div>
                                 <h6 className={styles.cardTitle}>
-                                    Personal Information
+                                    البيانات الشخصية
                                 </h6>
 
                                 <h6 className={styles.cardSubtitle}>
-                                    Your personal account details
+                                    بيانات حسابك الشخصية
                                 </h6>
                             </div>
 
@@ -100,11 +105,11 @@ export default function AcountComponent() {
 
                                 <div>
                                     <h6 className={styles.infoLabel}>
-                                        Full Name
+                                        الاسم بالكامل
                                     </h6>
 
                                     <h6 className={styles.infoValue}>
-                                        Mohamed Taha
+                                        {userName}
                                     </h6>
                                 </div>
                             </div>
@@ -116,11 +121,11 @@ export default function AcountComponent() {
 
                                 <div>
                                     <h6 className={styles.infoLabel}>
-                                        Phone
+                                        رقم التليفون
                                     </h6>
 
-                                    <h6 className={styles.infoValue}>
-                                        +20 100 000 0000
+                                    <h6 className={styles.infoValue} dir="ltr">
+                                        {userPhone}
                                     </h6>
                                 </div>
                             </div>
@@ -133,11 +138,11 @@ export default function AcountComponent() {
 
                                 <div>
                                     <h6 className={styles.infoLabel}>
-                                        Address
+                                        العنوان
                                     </h6>
 
                                     <h6 className={styles.infoValue}>
-                                        Cairo, Egypt
+                                        غير محدد
                                     </h6>
                                 </div>
                             </div>

@@ -1,76 +1,88 @@
 import styles from "./About.module.css";
+import { Link } from "react-router";
+import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
+import LocalFireDepartmentRoundedIcon from "@mui/icons-material/LocalFireDepartmentRounded";
+import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
+import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 
 const imgs = [
-  "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&auto=format&fit=crop&q=80",
+  "/Products/menu/1.jpg",
+  "/Products/menu/15.jpg",
 ];
 
 function About() {
   return (
     <section className={styles.containerAbout}>
-      <div className={styles.borderCenter}></div>
+      <div className={styles.inner}>
+        <header className={styles.header}>
+          <span className={styles.eyebrow}>قصتنا</span>
+          <h1>أكتر من مجرد مطعم... إحنا تجربة!</h1>
+          <p>
+            حكايتنا بدأت بحلم بسيط ووعد إننا نقدم أكل لذيذ بطعم مختلف في مكان
+            دافي ومرحّب، بيجمع الناس على أكل حلو ولحظات مميزة.
+          </p>
+        </header>
 
-      <div className={styles.content}>
-        {/* Left Side */}
-        <div className={styles.leftSide}>
-          <div
-            className={`${styles.textBox} ${styles.animateLeftText}`}
-          >
-            <h2>About Us</h2>
-            <span></span>
+        <div className={styles.content}>
+          <div className={`${styles.column} ${styles.animateFirst}`}>
+            <div className={styles.storyCard}>
+              <h2>من نحن</h2>
+              <span className={styles.accentLine} />
+              <p>
+                لما فتحنا أبوابنا كان هدفنا بسيط: نقدم أكل طازة ولذيذ في جو مريح
+                تقدر تستمتع فيه بكل لحظة، وبجودة تحس بيها في كل قطمة.
+              </p>
+              <p>
+                دي كانت بداية رحلتنا، وبحبكم ودعمكم مستمرين في التطور ونحافظ على
+                أعلى جودة.
+              </p>
+            </div>
 
-            <h3>More Than Just a Restaurant... It's an Experience!</h3>
-
-            <p>
-              Our story started with a simple dream and a promise to serve
-              delicious food with a unique taste in a warm and welcoming place
-              that brings people together over great food and memorable moments.
-            </p>
-
-            <p>
-              That was the beginning of our journey, and with your love and
-              support, we continue to grow and strive for the highest quality.
-            </p>
+            <div className={styles.photoFrame}>
+              <img
+                src={imgs[0]}
+                alt="صورة من المطعم"
+                className={styles.image}
+                loading="lazy"
+              />
+            </div>
           </div>
 
-          <img
-            src={imgs[0]}
-            alt="Restaurant interior"
-            className={`${styles.imageLeft} ${styles.animateLeftImage}`}
-          />
-        </div>
+          <div className={`${styles.column} ${styles.animateSecond}`}>
+            <div className={styles.photoFrame}>
+              <img
+                src={imgs[1]}
+                alt="صورة من المطعم"
+                className={styles.image}
+                loading="lazy"
+              />
+            </div>
 
-        {/* Right Side */}
-        <div className={styles.rightSide}>
-          <img
-            src={imgs[1]}
-            alt="Restaurant interior"
-            className={`${styles.imageRight} ${styles.animateRightImage}`}
-          />
-
-          <div
-            className={`${styles.rightText} ${styles.animateRightText}`}
-          >
-            <p>
-              When we opened our doors, our goal was simple: to serve fresh,
-              delicious food in a comfortable atmosphere where you can relax and
-              enjoy every moment.
-            </p>
-
-            <p>
-              We carefully select the finest ingredients and prepare every dish
-              with passion, care, and love.
-            </p>
-
-            <div className={styles.feature}>
-              <span>♡</span>
-
-              <h4>Fresh Ingredients Every Day</h4>
-
+            <div className={styles.storyCard}>
+              <div className={styles.featureBadge}>
+                <FavoriteRoundedIcon sx={{ fontSize: 22 }} />
+              </div>
+              <h3>مكونات طازة كل يوم</h3>
               <p>
-                Recipes made from the heart, service with a smile, and an
-                experience you'll always want to come back to.
+                بنختار أجود المكونات بعناية وبنحضر كل وجبة بشغف واهتمام وحب -
+                وصفات من القلب، وخدمة بابتسامة، وتجربة هتفضل ترجعلها دايماً.
               </p>
+
+              <div className={styles.pillars}>
+                <span>
+                  <LocalFireDepartmentRoundedIcon sx={{ fontSize: 17 }} />
+                  تحضير فوري
+                </span>
+                <span>
+                  <VerifiedRoundedIcon sx={{ fontSize: 17 }} />
+                  جودة مضمونة
+                </span>
+              </div>
+
+              <Link to="/menu" className={styles.ctaLink}>
+                <span>استكشف المنيو</span>
+                <ArrowBackRoundedIcon sx={{ fontSize: 18 }} />
+              </Link>
             </div>
           </div>
         </div>

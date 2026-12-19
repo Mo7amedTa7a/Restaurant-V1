@@ -15,7 +15,7 @@ export default function Register() {
 
     // Check passwords
     if (data.userPass !== data.passConfirm) {
-      alert("Passwords do not match!");
+      alert("كلمتا السر غير متطابقتين!");
       return;
     }
 
@@ -28,7 +28,7 @@ export default function Register() {
     );
 
     if (userExists) {
-      alert("This user already exists. Please login.");
+      alert("المستخدم ده موجود قبل كده. سجّل دخولك.");
       return;
     }
 
@@ -49,35 +49,35 @@ export default function Register() {
     <section className={styles.registerPage}>
       <div className={styles.registerCard}>
         <div className={styles.logo}>
-          <Link to='/'><img src="/logo.png" alt="Maximum Logo" /></Link>
+          <Link to='/'><img src="/fomo-logo.svg" alt="لوجو FOMO" /></Link>
         </div>
 
         <div className={styles.heading}>
-          <h2>Create Account</h2>
-          <p>Join us and enjoy your delicious journey.</p>
+          <h2>إنشاء حساب</h2>
+          <p>انضم لينا واستمتع بأكل لذيذ.</p>
         </div>
 
         <form className={styles.registerForm} onSubmit={handleSubmit}>
           <div className={styles.formGroup}>
-            <label htmlFor="user-name">Full Name</label>
+            <label htmlFor="user-name">الاسم بالكامل</label>
 
             <input
               type="text"
               id="user-name"
               name="userName"
-              placeholder="Enter your full name"
+              placeholder="اكتب اسمك بالكامل"
               required
             />
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="user-phone">Phone Number</label>
+            <label htmlFor="user-phone">رقم التليفون</label>
 
             <input
               type="tel"
               id="user-phone"
               name="userPhoneNumber"
-              placeholder="Enter your phone number"
+              placeholder="اكتب رقم تليفونك"
               inputMode="numeric"
               pattern="[0-9]*"
               required
@@ -85,36 +85,36 @@ export default function Register() {
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="user-pass">Password</label>
+            <label htmlFor="user-pass">كلمة السر</label>
 
             <input
               type="password"
               id="user-pass"
               name="userPass"
-              placeholder="Create a password"
+              placeholder="اكتب كلمة سر"
               required
             />
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="user-passConfirm">Confirm Password</label>
+            <label htmlFor="user-passConfirm">تأكيد كلمة السر</label>
 
             <input
               type="password"
               id="user-passConfirm"
               name="passConfirm"
-              placeholder="Confirm your password"
+              placeholder="اكتب كلمة السر تاني"
               required
             />
           </div>
 
           <button type="submit" className={styles.registerButton}>
-            Create Account
+            إنشاء حساب
           </button>
         </form>
 
         <p className={styles.footerText}>
-          Already have an account? <Link to='/login'>Sign In</Link>
+          عندك حساب؟ <Link to='/login'>تسجيل الدخول</Link>
         </p>
       </div>
     </section>

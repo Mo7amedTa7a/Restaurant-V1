@@ -1,57 +1,55 @@
 import { createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
+  direction: "rtl",
   palette: {
+    mode: "dark",
     primary: {
-      main: "#ee8915",
+      main: "#f5820b",
+      light: "#ffa82e",
+      dark: "#d65b00",
+      contrastText: "#0b0a09",
     },
     secondary: {
-      main: "#fff",
+      main: "#faf6f0",
     },
     background: {
-      default: "#f5f5f5",
+      default: "#0b0a09",
+      paper: "#191613",
+    },
+    text: {
+      primary: "#faf6f0",
+      secondary: "#b7ada3",
     },
   },
 
+  shape: {
+    borderRadius: 14,
+  },
+
   typography: {
-    fontFamily: "Roboto, sans-serif",
+    fontFamily: "Cairo, sans-serif",
 
     h1: {
+      fontFamily: "Changa, Cairo, sans-serif",
       fontSize: "2.5rem",
-      fontWeight: 700,
+      fontWeight: 800,
     },
 
     h2: {
+      fontFamily: "Changa, Cairo, sans-serif",
       fontSize: "2rem",
-      fontWeight: 600,
+      fontWeight: 700,
     },
     body1: {
       fontSize: "1rem",
-      lineHeight: 1.5,
+      lineHeight: 1.6,
     },
     button: {
       textTransform: "none",
       fontSize: "1rem",
-      fontWeight: 500,
-      color: "#fff",
+      fontWeight: 700,
     },
-    a: {
-      textDecoration: "none",
-      display: "inline",
-      margin: "0 15px",
-      fontSize: "18px",
-      fontWeight: "500",
-      color: "#ee8915",
-      "&:hover": {
-        color: "#ff9c238a",
-      },
-    },
-    li:{
-      display: "inline",
-      margin: "0 15px",
-      listStyle: "none",
-      alignItems: "center",
-    }
   },
 });
 

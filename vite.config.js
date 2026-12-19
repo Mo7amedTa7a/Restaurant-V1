@@ -6,6 +6,7 @@ import { visualizer } from "rollup-plugin-visualizer";
 
 // https://vite.dev/config/
 export default defineConfig({
+  cacheDir: "node_modules/.vite-cache",
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),

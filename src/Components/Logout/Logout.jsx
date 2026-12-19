@@ -10,13 +10,13 @@ export default function LogoutButton() {
   const dispatch = useDispatch();
   const handleLogOut = async () => {
     const result = await Swal.fire({
-      title: "Are you sure?",
-      text: "Do you want to log out?",
+      title: "متأكد؟",
+      text: "عايز تسجّل خروج؟",
       showCancelButton: true,
-      confirmButtonText: "Yes, Logout",
-      cancelButtonText: "Cancel",
-      confirmButtonColor: "#c01b1b",
-      cancelButtonColor: "#b9b6b3",
+      confirmButtonText: "نعم، تسجيل الخروج",
+      cancelButtonText: "إلغاء",
+      confirmButtonColor: "#ef4444",
+      cancelButtonColor: "#3a3530",
     });
     if (result.isConfirmed) {
       dispatch(logout())
@@ -24,6 +24,6 @@ export default function LogoutButton() {
     }
   }
 
-  return <button className={`${styles.menuItem} ${styles.logout}`} onClick={handleLogOut}>Logout</button>;
+  return <button className={`${styles.menuItem} ${styles.logout}`} onClick={handleLogOut}>تسجيل الخروج</button>;
 
 }

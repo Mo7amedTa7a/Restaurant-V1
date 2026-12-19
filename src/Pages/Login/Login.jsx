@@ -22,7 +22,7 @@ export default function Login() {
     );
 
     if (!foundUser) {
-      alert("You need to create an account first.");
+      alert("لازم تعمل حساب الأول.");
 
       navigate("/register");
 
@@ -40,22 +40,22 @@ export default function Login() {
     <section className={styles.loginPage}>
       <div className={styles.loginCard}>
         <div className={styles.logo}>
-          <Link to='/'><img src="/logo.png" alt="Maximum Logo" /></Link>
+          <Link to='/'><img src="/fomo-logo.svg" alt="لوجو FOMO" /></Link>
         </div>
 
         <div className={styles.heading}>
-          <h2>Welcome Back!</h2>
-          <p>Sign in to continue your delicious journey.</p>
+          <h2>أهلاً بيك من تاني!</h2>
+          <p>سجّل دخولك وكمّل رحلتك مع الأكل الحلو.</p>
         </div>
 
         <form onSubmit={handleSubmit} className={styles.loginForm}>
           <div className={styles.formGroup}>
-            <label htmlFor="user-name">Phone Number</label>
+            <label htmlFor="user-name">رقم التليفون</label>
             <input
               type="tel"
               id="user-name"
               name="userPhoneNumber"
-              placeholder="Phone Number"
+              placeholder="رقم التليفون"
               inputMode="numeric"
               pattern="[0-9]*"
               required
@@ -63,23 +63,23 @@ export default function Login() {
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="user-pass">Password</label>
+            <label htmlFor="user-pass">كلمة السر</label>
             <input
               type="password"
               id="user-pass"
               name="userPass"
-              placeholder="Enter your password"
+              placeholder="اكتب كلمة السر"
               required
             />
           </div>
 
           <button type="submit" className={styles.loginButton}>
-            Sign In
+            تسجيل الدخول
           </button>
         </form>
 
         <p className={styles.footerText}>
-          Hungry for something delicious? <Link to='/register'>Create Acount</Link>
+          جعان على أكل حلو؟ <Link to='/register'>أنشئ حساب</Link>
         </p>
       </div>
     </section>

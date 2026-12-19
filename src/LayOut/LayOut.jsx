@@ -1,83 +1,99 @@
-import Box from "@mui/material/Box";
 import SidBar from "./SidBar/SidBar.jsx";
 import Header from "./Header/Header.jsx";
-import { Outlet } from "react-router";
-import { useState } from "react";
+import MobileNav from "./MobileNav/MobileNav.jsx";
+import { Outlet, useLocation } from "react-router";
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import ShoppingBagRoundedIcon from "@mui/icons-material/ShoppingBagRounded";
+import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import Footer from "./TheFooter/Footer.jsx";
+import { currency } from "../Components/ProductOptions/productHelpers";
+import styles from "./LayOut.module.css";
 
 const LayOut = () => {
-  const [showSide, setShowSide] = useState(!true);
+  const [showSide, setShowSide] = useState(false);
+  const { pathname } = useLocation();
+  const cartItems = useSelector((state) => state.cart.items);
+
+  const totalQty = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const subtotal = cartItems.reduce(
+    (sum, item) => sum + Number(item.price) * item.quantity,
+    0,
+  );
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setShowSide(false);
+    };
+    if (showSide) {
+      document.addEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [showSide]);
+
+  const showFloatingCart = pathname === "/menu" && totalQty > 0 && !showSide;
 
   return (
-    <>
+    <div className={styles.layout}>
       <Header setShowSide={setShowSide} />
-      <Box
-        sx={{
-          display: "flex",
-          minHeight: "100vh",
-        }}
+
+      {/* Backdrop overlay */}
+      <div
+        className={`${styles.backdrop} ${showSide ? styles.backdropOpen : ""}`}
+        onClick={() => setShowSide(false)}
+        aria-hidden="true"
+      />
+
+      {/* Cart Drawer (Desktop right) / Bottom Sheet (Mobile) */}
+      <aside
+        className={`${styles.drawer} ${showSide ? styles.drawerOpen : ""}`}
+        aria-label="سلة المشتريات"
+        aria-hidden={!showSide}
       >
-        {/* Sidebar */}
-        <Box
-          sx={{
-            width: { xs: "80%", sm: "80%", md: "25%" },
-            height: "100vh",
-            backgroundColor: "#fff",
-            position: "fixed",
-            zIndex: 1200,
-            left: 0,
-            top: 0,
-            bottom: 0,
-            boxShadow: "2px 0 5px #f5972360",
-            transform: showSide ? "translateX(0)" : "translateX(-100%)",
-            transition: "transform 0.4s ease",
-            overflowY: "auto",
-            p: 1,
-            "&::-webkit-scrollbar": {
-              width: "2px",
-            },
-            "&::-webkit-scrollbar-track": {
-              backgroundColor: "#f5f5f5",
-            },
-            "&::-webkit-scrollbar-thumb": {
-              backgroundColor: "#f59723",
-              borderRadius: "10px",
-            },
-            "&::-webkit-scrollbar-thumb:hover": {
-              backgroundColor: "#d97f00",
-            },
-          }}
-        >
-          <SidBar />
-        </Box>
+        <SidBar onClose={() => setShowSide(false)} />
+      </aside>
 
-        {/* Backdrop overlay on mobile when sidebar is open */}
-        {showSide && (
-          <Box
-            onClick={() => setShowSide(false)}
-            sx={{
-              display: { xs: "block", md: "none" },
-              position: "fixed",
-              inset: 0,
-              backgroundColor: "rgba(0,0,0,0.4)",
-              zIndex: 1100,
-            }}
-          />
-        )}
+      {/* Main Content */}
+      <main className={styles.main}>
+        <Outlet />
+      </main>
 
-        {/* Content Menu */}
-        <main
-          style={{
-            marginLeft: showSide ? "clamp(0px, 25%, 25%)" : "0",
-            width: "100%",
-            transition: "margin-left .4s ease",
-          }}
+      {/* Floating Live Cart Pill on /menu */}
+      {showFloatingCart && (
+        <button
+          type="button"
+          className={styles.floatingCart}
+          onClick={() => setShowSide(true)}
         >
-          <Outlet />
-        </main>
-      </Box>
+          <span className={styles.floatingLeft}>
+            <span className={styles.floatingCount}>{totalQty}</span>
+            <ShoppingBagRoundedIcon sx={{ fontSize: 20 }} />
+            <span>عرض طلبك</span>
+          </span>
+          <span className={styles.floatingRight}>
+            <strong>
+              {subtotal} {currency}
+            </strong>
+            <ArrowBackRoundedIcon sx={{ fontSize: 18 }} />
+          </span>
+        </button>
+      )}
+
       <Footer />
-    </>
+
+      {/* Mobile Bottom Navigation Dock */}
+      <MobileNav onOpenCart={() => setShowSide((prev) => !prev)} />
+    </div>
   );
 };
 

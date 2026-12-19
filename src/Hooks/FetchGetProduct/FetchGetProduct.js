@@ -1,22 +1,19 @@
 import { useEffect } from "react";
 import { fetchProducts } from "../../apis/FetchProducts";
 import { useDispatch, useSelector } from "react-redux";
-// import { useParams } from "react-router";
 
 export default function useFetchGetProduct(id) {
-  const dispatch = useDispatch()
-  const {items, loading, error } = useSelector((state) => state.products);
+  const dispatch = useDispatch();
+  const { items, status, error } = useSelector((state) => state.products);
 
-    useEffect(()=>{
-      if(items.length === 0 && !loading){
-        dispatch(fetchProducts())
-      }
-    },[dispatch , items.length,loading])
-    
-    const selectProduct = items.find((p) => p.id === Number(id));
-    // console.log(selectProduct)
-   
+  useEffect(() => {
+    if (status === "idle") {
+      dispatch(fetchProducts());
+    }
+  }, [dispatch, status]);
 
-  return {selectProduct , loading , error}
+  const selectProduct = items.find((p) => p.id === Number(id));
+  const loading = status === "idle" || status === "loading";
+
+  return { selectProduct, loading, error };
 }
-

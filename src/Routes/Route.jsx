@@ -46,8 +46,7 @@ const Route = createBrowserRouter([
             middleware: [authMiddleware],
 
             loader: async () => {
-              console.log("Loader product Details");
-              return { message: "Loading......" };
+              return { message: "جاري التحميل......" };
             },
           },
           {

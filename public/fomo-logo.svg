@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 142" fill="none" role="img" aria-label="FOMO - Fear Of Missing Out">
+  <defs>
+    <linearGradient id="fomoOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9f1c"/>
+      <stop offset="55%" stop-color="#f5820b"/>
+      <stop offset="100%" stop-color="#e06600"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Letter F -->
+  <path
+    d="M22 14 H84 V32 H44 V49 H78 V66 H44 V96 H22 Z"
+    fill="url(#fomoOrange)"
+    stroke="#f5820b"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+
+  <!-- Clock O -->
+  <g transform="translate(148 55)">
+    <circle cx="0" cy="0" r="43" fill="#ffffff" stroke="url(#fomoOrange)" stroke-width="4.5"/>
+    <!-- 12 subtle clock ticks -->
+    <g stroke="#4a2810" stroke-width="2.6" stroke-linecap="round">
+      <line x1="0" y1="-35" x2="0" y2="-29"/>
+      <line x1="17.5" y1="-30.3" x2="14.5" y2="-25.1"/>
+      <line x1="30.3" y1="-17.5" x2="25.1" y2="-14.5"/>
+      <line x1="35" y1="0" x2="29" y2="0"/>
+      <line x1="30.3" y1="17.5" x2="25.1" y2="14.5"/>
+      <line x1="17.5" y1="30.3" x2="14.5" y2="25.1"/>
+      <line x1="0" y1="35" x2="0" y2="29"/>
+      <line x1="-17.5" y1="30.3" x2="-14.5" y2="25.1"/>
+      <line x1="-30.3" y1="17.5" x2="-25.1" y2="14.5"/>
+      <line x1="-35" y1="0" x2="-29" y2="0"/>
+      <line x1="-30.3" y1="-17.5" x2="-25.1" y2="-14.5"/>
+      <line x1="-17.5" y1="-30.3" x2="-14.5" y2="-25.1"/>
+    </g>
+    <!-- 3:00 clock hands -->
+    <path d="M0 -22 V0 H20" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="3.8" fill="#f5820b"/>
+  </g>
+
+  <!-- Letter M -->
+  <path
+    d="M214 96 V14 H238 L260 61 L282 14 H306 V96 H286 V47 L268 86 H252 L234 47 V96 Z"
+    fill="url(#fomoOrange)"
+    stroke="#f5820b"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+
+  <!-- Letter O (matching the exact bold pill-O silhouette) -->
+  <rect
+    x="336"
+    y="23"
+    width="56"
+    height="64"
+    rx="26"
+    fill="none"
+    stroke="url(#fomoOrange)"
+    stroke-width="19"
+  />
+
+  <!-- Subtitle: FEAR OF MISSING OUT -->
+  <text
+    x="210"
+    y="130"
+    text-anchor="middle"
+    fill="#faf6f0"
+    font-family="'Segoe UI', 'Cairo', system-ui, -apple-system, sans-serif"
+    font-size="19"
+    font-weight="700"
+    letter-spacing="4.2"
+  >FEAR OF MISSING OUT</text>
+</svg>
