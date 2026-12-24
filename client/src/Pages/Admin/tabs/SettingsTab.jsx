@@ -4,7 +4,7 @@ import apiClient, {
   getErrorMessage,
   resolveMediaUrl,
 } from "../../../services/apiClient";
-import { updateLiveSettings } from "../../../features/products/ProductsSlice";
+import { updateLiveSettings } from "../../../features/Products/ProductsSlice";
 import { compressImageToDataUrl } from "../../../utils/compressImage";
 import SaveRoundedIcon from "@mui/icons-material/SaveRounded";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";

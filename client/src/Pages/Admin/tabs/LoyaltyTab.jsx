@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import apiClient, { getErrorMessage } from "../../../services/apiClient";
-import { updateLiveSettings } from "../../../features/products/ProductsSlice";
+import { updateLiveSettings } from "../../../features/Products/ProductsSlice";
 import SaveRoundedIcon from "@mui/icons-material/SaveRounded";
 import CalculateRoundedIcon from "@mui/icons-material/CalculateRounded";
 import styles from "../AdminDashboard.module.css";

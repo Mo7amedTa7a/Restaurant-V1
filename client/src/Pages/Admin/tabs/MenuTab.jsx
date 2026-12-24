@@ -4,7 +4,7 @@ import apiClient, {
   getErrorMessage,
   resolveMediaUrl,
 } from "../../../services/apiClient";
-import { invalidateMenu } from "../../../features/products/ProductsSlice";
+import { invalidateMenu } from "../../../features/Products/ProductsSlice";
 import { compressImageToDataUrl } from "../../../utils/compressImage";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
